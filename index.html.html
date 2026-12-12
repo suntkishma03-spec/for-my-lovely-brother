@@ -1,0 +1,232 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Lovely Brother 💙</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #061426;
+    color: #D6E8FF;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* Glowing stars */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    color: #A9D8FF;
+    animation: sparkle 3s infinite alternate;
+}
+
+@keyframes sparkle {
+    from {
+        opacity: 0.2;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* Main card */
+
+.card {
+    max-width: 480px;
+    width: 100%;
+    padding: 40px 25px;
+    background: #0B1F38;
+    border: 1px solid #21466D;
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(45, 115, 190, 0.2);
+    position: relative;
+    z-index: 2;
+}
+
+.emoji {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #8FCBFF;
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #BDCEE2;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* Button */
+
+button {
+    background: #397FC1;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #5B9DDB;
+    transform: scale(1.05);
+}
+
+/* Surprise message */
+
+#message {
+    display: none;
+    margin-top: 25px;
+    color: #D6E8FF;
+    font-size: 15px;
+    line-height: 2;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #819BB8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="card">
+
+    <div class="emoji">💙🫂</div>
+
+    <h1>For My Lovely Brother</h1>
+
+    <p class="subtitle">
+        Hey brother! <br>
+        I made a little something just for you.
+        Because you deserve a reminder of how special you are.
+    </p>
+
+    <button onclick="showMessage()">
+        Click for a little surprise ✨
+    </button>
+
+    <div id="message">
+
+        <p>
+            No matter how old we get or how busy life becomes,
+            you'll always have a special place in my heart. 🤍
+
+            <br><br>
+
+            I hope life brings you endless happiness,
+            success, strength and beautiful moments.
+
+            <br><br>
+
+            Keep smiling, keep believing in yourself
+            and never forget how amazing you are.
+
+            <br><br>
+
+            I'm always cheering for you.
+
+            <br><br>
+
+            Love you, brother! 🫂💙
+        </p>
+
+    </div>
+
+    <div class="footer">
+        Made with love, just for you ♡
+    </div>
+
+</div>
+
+<script>
+
+/* Show surprise */
+
+function showMessage() {
+
+    document.getElementById("message").style.display = "block";
+
+    document.querySelector("button").style.display = "none";
+
+}
+
+/* Create glowing stars */
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 35; i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "star";
+
+    star.innerHTML = "✦";
+
+    star.style.left = Math.random() * 100 + "%";
+
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.fontSize = (Math.random() * 15 + 8) + "px";
+
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    stars.appendChild(star);
+
+}
+
+</script>
+
+</body>
+</html>
+```
